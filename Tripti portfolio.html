@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Tripti | Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:   #0a1628;
+      --navy:   #0d1f3c;
+      --mid:    #112244;
+      --teal:   #0e9e9e;
+      --teal-l: #12bfbf;
+      --gold:   #c9a84c;
+      --cyan:   #7ee8e8;
+      --text:   #e8f4f8;
+      --muted:  #7a9bb5;
+      --border: #1a3a5c;
+      --card:   #0f2a4a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+    }
+
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.7rem;
+      color: var(--teal);
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a1628 0%, #0d2a4a 50%, #0a2040 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,158,158,0.15) 0%, transparent 65%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 660px; position: relative; z-index: 1; }
+
+    .hero-greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 300;
+      margin: 16px 0 28px;
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 0.97rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary { background: var(--teal); color: var(--deep); border: none; }
+    .btn-primary:hover { background: var(--teal-l); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,158,158,0.35); }
+
+    .btn-outline { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+    .btn-outline:hover { background: rgba(14,158,158,0.1); transform: translateY(-3px); }
+
+    section { padding: 90px 6%; }
+    .section-alt { background: var(--navy); }
+
+    .section-eyebrow {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 50px;
+      letter-spacing: 1px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px; height: 2px;
+      background: linear-gradient(to right, var(--teal), transparent);
+      margin-top: 14px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 16px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(14,158,158,0.2);
+    }
+
+    .skill-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .skill-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+    .skill-card p { font-size: 0.73rem; color: var(--muted); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 0.96rem; font-weight: 300; line-height: 1.9; }
+    .about-text p strong { color: var(--cyan); font-weight: 700; }
+
+    .about-cards { display: flex; flex-direction: column; gap: 12px; }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      transition: all 0.3s;
+    }
+    .info-card:hover { border-color: var(--teal); }
+
+    .info-icon { font-size: 1.3rem; }
+    .info-label { font-size: 0.68rem; color: var(--teal); text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 3px; }
+    .info-value { font-size: 0.88rem; color: var(--text); font-weight: 600; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--teal), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(14,158,158,0.15); border-color: var(--teal); }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-num { font-family: 'Dancing Script', cursive; font-size: 1rem; color: var(--gold); display: block; margin-bottom: 12px; }
+    .project-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--text); margin-bottom: 12px; font-weight: 600; }
+    .project-card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 22px; font-weight: 300; line-height: 1.7; }
+
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { background: rgba(14,158,158,0.12); color: var(--cyan); border: 1px solid rgba(14,158,158,0.3); padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+    .contact-center { max-width: 600px; margin: 0 auto; text-align: center; }
+    .contact-center > p { color: var(--muted); margin-bottom: 40px; font-size: 0.97rem; font-weight: 300; line-height: 1.8; }
+
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      padding: 14px 24px;
+      border-radius: 50px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .contact-link:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-3px); }
+
+    footer { background: #060f1e; color: var(--muted); text-align: center; padding: 28px; font-size: 0.8rem; letter-spacing: 1.5px; border-top: 1px solid var(--border); }
+    footer span { font-family: 'Dancing Script', cursive; color: var(--teal); font-size: 1.1rem; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">Tripti.</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-greeting">Hello, I'm</span>
+      <h1><em>Tripti</em></h1>
+      <span class="hero-title">BCA Student & Web Developer</span>
+      <p>3rd year BCA student at MDU Rohtak, passionate about Web Development, Java & Networking. Building my future, one line of code at a time. 🌊</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section-alt">
+    <span class="section-eyebrow">get to know me</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi! I'm <strong>Tripti</strong>,  BCA student from <strong>Maharshi Dayanand University, Rohtak</strong>. I discovered my love for coding and haven't stopped since! 💻</p>
+        <p>I'm sharpening my skills in <strong>Web Development</strong> with HTML & CSS, and have studied <strong>Java, Networking & Computer Graphics</strong> through my BCA curriculum.</p>
+        <p>My goal is to become a <strong>Software Developer</strong> and eventually explore <strong>AI & Machine Learning</strong>. 🚀</p>
+        <p>Currently doing my internship at <strong>HARTRON</strong> (Haryana Government) and actively looking for work-from-home opportunities. 🌱</p>
+      </div>
+      <div class="about-cards">
+        <div class="info-card"><span class="info-icon">🎓</span><div><span class="info-label">Degree</span><span class="info-value">BCA — 3rd Year, MDU Rohtak</span></div></div>
+        <div class="info-card"><span class="info-icon">💼</span><div><span class="info-label">Internship</span><span class="info-value">HARTRON, Haryana</span></div></div>
+        <div class="info-card"><span class="info-icon">🎯</span><div><span class="info-label">Goal</span><span class="info-value">Software Developer / AI-ML</span></div></div>
+        <div class="info-card"><span class="info-icon">🟢</span><div><span class="info-label">Status</span><span class="info-value">Open to Internships & WFH</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <span class="section-eyebrow">what I know</span>
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">🌐</span><h3>HTML5</h3><p>Structure & Markup</p></div>
+      <div class="skill-card"><span class="skill-icon">🎨</span><h3>CSS3</h3><p>Styling & Design</p></div>
+      <div class="skill-card"><span class="skill-icon">☕</span><h3>Java</h3><p>OOP & Programming</p></div>
+      <div class="skill-card"><span class="skill-icon">🔌</span><h3>Networking</h3><p>OSI, TCP/IP, Protocols</p></div>
+      <div class="skill-card"><span class="skill-icon">🗄️</span><h3>SQL</h3><p>Database Basics</p></div>
+      <div class="skill-card"><span class="skill-icon">💻</span><h3>C / C++</h3><p>Core Programming</p></div>
+      <div class="skill-card"><span class="skill-icon">🧩</span><h3>OOP Concepts</h3><p>Inheritance, Polymorphism</p></div>
+      <div class="skill-card"><span class="skill-icon">🖥️</span><h3>Computer Graphics</h3><p>2D/3D, Transformations</p></div>
+    </div>
+  </section>
+<!-- PROJECTS SECTION -->
+<section id="projects" class="section-alt">
+  <span class="section-eyebrow">what I've built</span>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <span class="project-num">Project one</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>A fully responsive portfolio built from 
+      scratch using pure HTML & CSS. My very 
+      first web project — and you're on it! ✨</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <span class="project-num">Project two — coming soon</span>
+      <h3>Java Mini Project</h3>
+      <p>A Java-based console application using 
+      OOP concepts like inheritance, 
+      polymorphism & exception handling.</p>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">OOP</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+      <span class="project-num">Project three — coming soon</span>
+      <h3>Network Concepts Visualizer</h3>
+      <p>A visual explainer of OSI model layers 
+      and TCP/IP protocols, built using 
+      HTML & CSS animations.</p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Networking</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+  <section id="projects" class="section-alt">
+    <span class="section-eyebrow">what I've built</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-num">Project one</span>
+        <h3>Personal Portfolio Website</h3>
+        <p>A fully responsive portfolio built from scratch using pure HTML & CSS. My very first web project — and you're on it! ✨</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-num">Project two — coming soon</span>
+        <h3>Java Mini Project</h3>
+        <p>A Java-based console application using OOP concepts like inheritance, polymorphism & exception handling.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">OOP</span></div>
+      </div>
+      <div class="project-card">
+        <span class="project-num">Project three — coming soon</span>
+        <h3>Network Concepts Visualizer</h3>
+        <p>A visual explainer of OSI model layers and TCP/IP protocols, built using HTML & CSS animations.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Networking</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-center">
+      <span class="section-eyebrow">say hello</span>
+      <h2 class="section-title" style="text-align:center">Let's Connect</h2>
+      <p>Whether it's an internship, a collaboration, or just a hello — I'd love to hear from you! 😊</p>
+      <div class="contact-links">
+        <a href="mailto:ttripti732@gmail.com" class="contact-link">📧 ttripti732@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tripti-tripti-71459036b" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://github.com/Tripti732" target="_blank" class="contact-link">🐙 GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    made with &hearts; by <span>Tripti</span> &nbsp;·&nbsp; 2026
+  </footer>
+
+</body>
+</html>
